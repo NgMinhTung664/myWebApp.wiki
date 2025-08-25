@@ -5,9 +5,9 @@
 Module 1: [https://www.coursera.org/learn/laravel-framework-and-php/lecture/ZvUgC/what-you-ll-learn-in-this-lesson?isExternal=true](https://www.coursera.org/learn/laravel-framework-and-php/lecture/ZvUgC/what-you-ll-learn-in-this-lesson?isExternal=true)
 
 ### 1.1. Giới thiệu PHP
-- PHP viết tắt là Hypertext Preprocessor, là ngôn ngữ sử dụng dành cho backend, bên phía máy chủ.
-- Nó giúp tạo trang web động.
-- Dễ học, có một cộng đồng lớn hỗ trợ, phù hợp đối với full-stack. 
+- PHP viết tắt là Hypertext Preprocessor.
+- Là ngôn ngữ lập trình kịch bản (scripting language) phía máy chủ (server-side).
+- Được dùng chủ yếu để tạo và phát triển các ứng dụng web động (dynamic websites).
 
 ### 1.2. Cú pháp PHP
 - Đóng mở thẻ:
@@ -48,7 +48,7 @@ if ($t < "20") {
 ?>
 ```
 
-- Vòng lặp: `for`, `while`, `do...while`, `foreach`<br>
+- Vòng lặp: `for`, `while`, `do...while`, `foreach`, `switch...case` <br>
 
 **WHILE**
 ```php 
@@ -85,6 +85,22 @@ foreach ($colors as $x) {
   echo "$x <br>";
 }
 ```
+**SWITCH...CASE**
+```php
+$ngay = "thu hai";
+switch ($ngay)
+{ case "thu hai":
+  echo "Hôm nay là đầu tuần.";
+  break;
+
+  case "thu ba":
+  echo "Hôm nay là thứ 3.";
+  break;
+
+  default: echo "Không rõ ngày.";
+}
+
+```
 
 ### 1.4. Hàm
 - Hàm là một khối mã thực hiện một nhiệu vụ cụ thể, có thể ái sử dụng.<br>
@@ -99,7 +115,12 @@ greet("Huy");
 ```
 
 ```php
-
+class NameController extends Controller
+{
+  public function index(){
+     return NameController;
+  }
+}
 ```
 ### 1.5. Vai trò của PHP trong phát triển ứng dụng web 
 - PHP là xương sống của nhiều ứng dụng web.
