@@ -1,15 +1,15 @@
-## PHP Programming
+# PHP Programming
 
-### Chương 1: Giới thiệu về PHP và Laravel khóa Coursera (Khóa 1)
+## Chương 1: Giới thiệu về PHP và Laravel khóa Coursera (Khóa 1)
 
 Module 1: [https://www.coursera.org/learn/laravel-framework-and-php/lecture/ZvUgC/what-you-ll-learn-in-this-lesson?isExternal=true](https://www.coursera.org/learn/laravel-framework-and-php/lecture/ZvUgC/what-you-ll-learn-in-this-lesson?isExternal=true)
 
-1.1. Giới thiệu PHP
+### 1.1. Giới thiệu PHP
 - PHP viết tắt là Hypertext Preprocessor, là ngôn ngữ sử dụng dành cho backend, bên phía máy chủ.
 - Nó giúp tạo trang web động.
 - Dễ học, có một cộng đồng lớn hỗ trợ, phù hợp đối với full-stack. 
 
-1.2. Cú pháp PHP
+### 1.2. Cú pháp PHP
 - Đóng mở thẻ:
 ```php
 <?php
@@ -27,7 +27,7 @@ Dùng để viết nhiều dòng
  Float:   `$pi = 3.14;`<br>
  Array:   `colors = array{"red", "blue", "orange"};`
 
-1.3. Cấu trúc điều khiển
+### 1.3. Cấu trúc điều khiển
 - Toán tử: `+` , `-` , `*` , '/', `==`, `!=`, `>`, `<` , `<=` , `>=`
 - Câu điều kiện: `if`, `if...else`, `elseif` 
 ```php
@@ -49,7 +49,8 @@ if ($t < "20") {
 ```
 
 - Vòng lặp: `for`, `while`, `do...while`, `foreach`<br>
-*WHILE*
+
+**WHILE**
 ```php 
 $i = 1;
 
@@ -59,7 +60,7 @@ while ($i < 6) {
 } 
 ```
 
-*DO...WHILE*
+**DO...WHILE**
 ```php
 $i = 1;
 
@@ -69,14 +70,14 @@ do {
 } while ($i < 6);
 ```
 
-*FOR*
+**FOR**
 ```php
 for ($x = 0; $x <= 10; $x++) {
   echo "The number is: $x <br>";
 }
 ```
 
-*FOREACH*
+**FOREACH**
 ```php
 $colors = array("red", "green", "blue", "yellow");
 
@@ -85,7 +86,7 @@ foreach ($colors as $x) {
 }
 ```
 
-1.4. Hàm
+### 1.4. Hàm
 - Hàm là một khối mã thực hiện một nhiệu vụ cụ thể, có thể ái sử dụng.<br>
 ```php
 <?php
@@ -97,7 +98,10 @@ greet("Huy");
 ?>
 ```
 
-1.5. Vai trò của PHP trong phát triển ứng dụng web 
+```php
+
+```
+### 1.5. Vai trò của PHP trong phát triển ứng dụng web 
 - PHP là xương sống của nhiều ứng dụng web.
 - Xử lý dữ liệu từ biểu mẫu (form) người dùng.
 - Kết nối và thao tác với CSDL.
