@@ -2,7 +2,7 @@
 
 ## Chương 1: Giới thiệu về PHP và Laravel khóa Coursera (Khóa 1)
 
-Module 1: [https://www.coursera.org/learn/laravel-framework-and-php/lecture/ZvUgC/what-you-ll-learn-in-this-lesson?isExternal=true](https://www.coursera.org/learn/laravel-framework-and-php/lecture/ZvUgC/what-you-ll-learn-in-this-lesson?isExternal=true)
+Module 1: [https://www.coursera.org/learn/laravel-framework-and-php/home/module/1](https://www.coursera.org/learn/laravel-framework-and-php/home/module/1)
 
 ### 1.1. Giới thiệu PHP
 - PHP viết tắt là Hypertext Preprocessor.
