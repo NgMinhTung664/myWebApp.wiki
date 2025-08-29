@@ -6,7 +6,7 @@ Ghép nối kiến thức của User Story 1 với minh họa cụ thể bằng 
 composer create-project --prefer-dist laravel/laravel Project_name
 ```
 
-# Ghép nối kiến thức của User Story 1 với minh họa cụ thể từ Project vừa tạo
+## Ghép nối kiến thức của User Story 1 với minh họa cụ thể từ Project vừa tạo
 
 ### 1. Cú pháp PHP
 Bắt đầu - kết thúc code: 
@@ -71,4 +71,4 @@ class MinhTungController extends Controller
 }
 ```
 
-# Phân tích Project Framework
+## Phân tích Project Framework
