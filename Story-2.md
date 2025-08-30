@@ -72,3 +72,6 @@ class MinhTungController extends Controller
 ```
 
 ## Phân tích Project Framework
+
+### 1. App folder
+- Là trung tâm của ứng dụng Lavarel và chứa hầu hết các mã tùy chỉnh.
