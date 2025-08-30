@@ -132,3 +132,47 @@ Ví dụ: Xử lý xác thực ,định danh và phân quyền người dùng (l
 - Tích hợp framework frontend, HTML, CSS, Javascript.
 - Website thương mại.
 
+
+### 1.6. Giới thiệu về Lavarel
+- Là một framework mã nguồn mở được thiết kế để phát triển các trang web sử dụng MVC (Model - View - Controller).
+- Cú pháp rõ ràng, dễ đọc. 
+- Chức năng: 
+  - **Hỗ trợ MVC**: Giúp tách biệt phần dữ liệu (Model), giao diện (View) và xử lý logic (Controller).
+  - **Routing**: Quản lý đường dẫn URL và điều hướng đến controller một cách rõ ràng.
+  - **Authentication & Authorization**: Tích hợp sẵn hệ thống đăng nhập, đăng ký, phân quyền người dùng.
+  - **Eloquent ORM**: Làm việc với database dễ dàng.
+  - **Blade Templating Engine**: đơn giản, giúp tạo các trang web động một cách dễ dàng.
+  - **Migration**: Quản lý và thay đổi cấu trúc database.
+  - **Security**: Nhiều tính năng bảo mật như XSS (cross-site scripting), ...
+  - **Artisan CLI**: Là công cụ giúp dễ dàng tạo các lệnh, chạy mã và quản lý ứng dụng.
+- Ứng dụng: Hệ thống quản lý (quản lý sách, sinh viên ...), website tin tức 
+
+
+### 1.7. Cài đặt môi trường phát triển Lavarel
+- **Cài đặt PHP (version 8.0 trở lên)**
+  - Link tải: [https://windows.php.net/download/](php.net)
+  - Tải phiên bản thread-safe, rồi thêm `C:\php` vào `PATH`
+  - Kiểm tra: vào `cmd` rồi chạy dòng code `php -v`
+- **Cài đặt Composer**
+  - Link tải: [https://getcomposer.org/download/](getcomposer.org)
+  - Làm giống phần tải PHP: `Add to PATH`
+  - Kiểm tra: `cmd` chạy dòng lệnh `composer --version`
+
+
+### 1.8. Cấu trúc code Laravel
+- Folder **App**:
+  - Là trung tâm của Laravel và chứa hầu hết các code có thể tùy chỉnh.
+  - `\app\Http`      : Chịu trách nhiệm xử lý các yêu cầu và trả lại phản hồi.
+  - `\app\Models`    : Làm việc với database.
+  - `\app\Providers` : Dùng để đăng ký service.
+- Folder **Bootstrap**: Nơi khởi động và tối ưu hiệu năng.
+- Folder **Config**: Lưu trữ cấu hình ứng dụng.
+- Folder **Database**: Quản lý database, gồm các folder: `factories`, `migrations`, `seeders`.
+- Folder **Public**: Chứa `index.php` và một số `assets` như ảnh, JavaScript, CSS ..., chứa các file công khai, người dùng có thể truy cập trực tiếp.
+- Folder **Resources**: chứa các file gốc như chưa biên dịch hoặc tối ưu, thường là source code cho dev.
+- Folder **Routes**: Chứa các định nghĩa route cho ứng dụng như web, api, console.
+- Folder **Storage**: Chứa logs, cache và có thư mục public cho file upload.
+- Folder **Test**: Lưu trữ và chạy test tự dộng bằng lệnh `php artisan test`.
+- Folder **Vendor**: Chứa các thư viện phụ thuộc cài bằng `Composer`.
+
+
