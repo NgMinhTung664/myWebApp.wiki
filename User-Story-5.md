@@ -105,4 +105,7 @@ public function down() {
 
 - Migration giúp quản lý cấu trúc cơ sở dữ liệu một cách linh hoạt và có thể version hóa, giúp đồng bộ dữ liệu dễ dàng trong quá trình phát triển.
 
-- Việc sử dụng kết hợp đúng route, controller, middleware và migration là nền tảng xây dựng ứng dụng Laravel hiệu quả, an toàn và dễ mở rộn
+- Việc sử dụng kết hợp đúng route, controller, middleware và migration là nền tảng xây dựng ứng dụng Laravel hiệu quả, an toàn và dễ mở rộng
+
+> ⚠️⚠️⚠️
+> BTVN: Thêm phần demo code (image) và tự tạo project của bản thân 
