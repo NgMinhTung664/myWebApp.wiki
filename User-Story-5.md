@@ -107,5 +107,5 @@ public function down() {
 
 - Việc sử dụng kết hợp đúng route, controller, middleware và migration là nền tảng xây dựng ứng dụng Laravel hiệu quả, an toàn và dễ mở rộng
 
-> ⚠️⚠️⚠️
-> BTVN: Thêm phần demo code (image) và tự tạo project của bản thân 
+⚠️![warning](https://img.shields.io/badge/BTVN-Warning-red?style=for-the-badge)
+Thêm phần demo code (image) và tự tạo project của bản thân
