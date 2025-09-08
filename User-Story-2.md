@@ -1,3 +1,4 @@
+📌Sprint Meeting 2 (25/8/2025)
 Ghép nối kiến thức của User Story 1 với minh họa cụ thể bằng các phần code trong Laravel Framework.
 
 # Laravel Framework Web App (repo Project)
