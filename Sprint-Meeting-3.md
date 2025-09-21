@@ -120,10 +120,10 @@ public function down() {
 
 ### 2.1. Tạo Controller
 ```
-php artisan make:controller StudentController
+php artisan make:Controller BookController
 ```
 
-Laravel sẽ tạo file : `app/Http/Controllers/StudentController.php`
+Laravel sẽ tạo file : `app/Http/Controllers/BookController.php`
 
 Code mẫu : 
 ```php
@@ -132,26 +132,14 @@ Code mẫu :
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-
-class StudentController extends Controller
+use App\Models\Book;   
+class BookController extends Controller
 {
-    // Hiển thị danh sách sinh viên
     public function index()
     {
-        return "Danh sách sinh viên";
-    }
 
-    // Hiển thị chi tiết 1 sinh viên theo id
-    public function show($id)
-    {
-        return "Thông tin sinh viên có ID = " . $id;
-    }
-
-    // Xử lý form thêm sinh viên
-    public function store(Request $request)
-    {
-        $name = $request->input('name');
-        return "Đã thêm sinh viên: " . $name;
+        $books = Book::all();
+        return view('book', compact('books'));
     }
 }
 ```
@@ -159,14 +147,10 @@ class StudentController extends Controller
 ### 2.2. Định nghĩa **Route** để gọi Controller
 Trong `routes/web.php`
 ```php
-use App\Http\Controllers\StudentController;
+<?php
 
-// Gọi hàm index()
-Route::get('/students', [StudentController::class, 'index']);
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\BookController;
 
-// Gọi hàm show()
-Route::get('/students/{id}', [StudentController::class, 'show']);
-
-// Gọi hàm store()
-Route::post('/students', [StudentController::class, 'store']);
+Route::get('/book', [BookController::class, 'index']);
 ```
