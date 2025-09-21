@@ -33,6 +33,12 @@ Route::get('/user/{id?}', function ($id = null) {
     return $id ? "User ID: $id" : "No user ID provided";
 })->where('id', '[0-9]+');
 ```
+- Demo 1: <br>
+<img width="472" height="157" alt="id" src="https://github.com/user-attachments/assets/24ec815a-ccdb-4f00-b84c-e5a9114b76e8" /> <br>
+
+- Demo 2: <br>
+<img width="472" height="157" alt="invalid" src="https://github.com/user-attachments/assets/a7d7ac4b-4cab-424e-9c54-0d85d3ff4640" />
+
 
 ### 2.3 . Route với Controller
 - Kết nối với một phương thức trong `controller`
@@ -40,27 +46,68 @@ Route::get('/user/{id?}', function ($id = null) {
 - View : phần giao diện hiện thị cho người dùng (HTML/Blade)
 - Tách logic ra khỏi file route bằng Artisan
 ```
-php artisan make:controller UserController
+php artisan make:Controller BookController
 ```
 Ví dụ: 
 ```php
-class UserController extends Controller {
-    public function getUser($id) {
-        $user = User::find($id);
-        return view('user.profile', ['user' => $user]);
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Book;   
+class BookController extends Controller
+{
+    public function index()
+    {
+
+        $books = Book::all();
+        return view('book', compact('books'));
     }
 }
 ```
-Ví dụ **View**
+**View**
 ```html
 <!DOCTYPE html>
 <html>
-<head><title>Thông tin người dùng</title></head>
+<head>
+    <title>Danh sách Sách</title>
+</head>
 <body>
-   <h1>Xin chào {{ $user->name }}</h1>
+    <h1>Danh sách Sách</h1>
+    <table border="1" cellpadding="5" cellspacing="0">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tên sách</th>
+                <th>Mã sách</th>
+                <th>Tác giả</th>
+                <th>Năm xuất bản</th>
+                <th>ISBN</th>
+                <th>Thể loại</th>
+                <th>Mô tả</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach ($books as $book)
+                <tr>
+                    <td>{{ $book->id }}</td>
+                    <td>{{ $book->bookName }}</td>
+                    <td>{{ $book->bookCode }}</td>
+                    <td>{{ $book->bookAuthor }}</td>
+                    <td>{{ $book->publishYear }}</td>
+                    <td>{{ $book->ISBN }}</td>
+                    <td>{{ $book->category }}</td>
+                    <td>{{ $book->description }}</td>
+                </tr>
+            @endforeach
+        </tbody>
+    </table>
 </body>
 </html>
 ```
+- Demo:
+<img width="976" height="292" alt="contrl" src="https://github.com/user-attachments/assets/8a7ee603-b5ed-46cb-863a-8a9707bdfa17" />
+
+
 
 ### 2.4. Route với Middleware
 - Áp dụng `middleware` cho route để kiểm soát quyền truy cập
@@ -81,18 +128,35 @@ php artisan migrate:refresh   # reset lại DB và migrate
 
 Ví dụ :
 ```php
-public function up() {
-    Schema::create('users', function (Blueprint $table) {
-        $table->id();
-        $table->string('name');
-        $table->string('email')->unique();
-        $table->timestamps();
-    });
-}
+<?php
 
-public function down() {
-    Schema::dropIfExists('users');
-}
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('books', function (Blueprint $table) {
+            $table->id();
+            $table->string('bookName');
+            $table->string('bookCode')->unique();
+            $table->string('bookAuthor');
+            $table->year('publishYear');
+            $table->string('ISBN')->unique();
+            $table->string('category')->nullable();
+            $table->text('description')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('books');
+    }
+};
+
 ```
 
 ## 3. Nhận xét
