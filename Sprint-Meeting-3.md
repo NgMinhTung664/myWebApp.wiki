@@ -17,8 +17,8 @@ Route::get('/home', function(){
     return 'Welcome to the Page';
 });
 ```
-- Demo:
-![/image/home.png]
+- Demo:<br>
+![](https://github.com/NgMinhTung664/myWebApp/blob/main/image/home.png)
 ### 2.2. Route với tham số
 - Định nghĩa route với tham số để nhận dữ liệu từ URL
 ```php
