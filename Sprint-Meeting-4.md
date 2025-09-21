@@ -14,7 +14,18 @@
   - Quan hệ (Relationship) – mô tả mối liên kết giữa các thực thể.
 
 3. **Code**
+```php
+use Illuminate\Database\Eloquent\Model;
 
+class Book extends Model
+{
+    public $fillable =[
+        'bookID',
+        'bookName',
+        'NXB',
+    ];
+}
+```
 
 
 
@@ -26,6 +37,41 @@
 
 - `down()`: Sử dụng để hoàn tác các thay đổi mà phương thức `up()` đã thực hiện.
 
+3. ***Code*
+```php
+php artisan make:migration create_books_table
+```
+```php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('books', function (Blueprint $table) {
+            $table->id();
+            $table->string('bookName');
+            $table->string('bookCode')->unique();
+            $table->string('bookAuthor');
+            $table->year('publishYear');
+            $table->string('ISBN')->unique();
+            $table->string('category')->nullable();
+            $table->text('description')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('books');
+    }
+};
+
+```
 
 # ORM (Object - Relational Mapping)
 1. **Khái niệm**
@@ -35,3 +81,55 @@
 - `all()`: Lấy tất cả bản ghi trong CSDL.
 
 - `find()`: Tìm một bản ghi cụ thể theo ID
+
+3. ***Code*
+```
+php artisan key:generate
+php artisan migrate
+php artisan db:seed
+```
+
+## Review
+### Controller
+```php
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Book;   
+class BookController extends Controller
+{
+    public function index()
+    {
+
+        $books = Book::all();
+        return view('book', compact('books'));
+    }
+}
+```
+
+### View
+```php
+<div>
+
+    {{ $books }}
+    <p>===========================================</p>
+
+    @foreach($books as $book)
+        <div class="row">
+            {{$book->bookID}}
+        </div>
+        <div class="row">
+            {{$book->bookName}}
+        </div>
+        <div class="row">
+            {{$book->NXB}}
+        </div>
+    @endforeach
+</div>
+```
+### Route
+```php
+Route::get('/book', [BookController::class, 'index']);
+```
+### Demo
+<img width="1217" height="220" alt="demo" src="https://github.com/user-attachments/assets/3796315e-3890-4cb4-8b00-686a15eb314c" />
