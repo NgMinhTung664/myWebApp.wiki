@@ -1,0 +1,17 @@
+📌**Sprint Meeting 7 & 8 (3 - 8/10/2025)**
+
+# RESTful API Request GET
+## 1. Khái niệm
+- Là một phương thức truy vấn và lấy data từ server trong Lavarel.
+- **Phương thức GET**: RESTful API GET cho phép client gửi yêu cầu lấy dữ liệu từ server, thường truy xuất danh sách hoặc chi tiết tài nguyên (ví dụ: danh sách sách).
+- **Truy vấn dữ liệu**: Trong Laravel, phương thức GET gọi hàm như index hoặc show trong controller, truy xuất dữ liệu từ model (ví dụ: Book::all()).
+- **Phản hồi JSON**: Server trả về dữ liệu dưới dạng JSON với mã trạng thái 200 OK nếu thành công, hoặc 404 Not Found nếu không tìm thấy tài nguyên.
+- **Ví dụ thực tế**: Yêu cầu GET tới /api/books sẽ trả về danh sách sách, được định dạng bởi resource hoặc trực tiếp từ model.
+- **Kiểm tra API**: Sử dụng Postman hoặc Thunder Client để gửi yêu cầu GET và kiểm tra phản hồi JSON từ endpoint.
+
+## Code
+
+
+
+
+# RESTful API Request POST
