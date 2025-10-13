@@ -11,17 +11,30 @@
 
 ## Code
 
-**Setup**
+**Setup**:
 ```
 php artisan make:controller NameResourceController --api
 ```
 
-**routes/web.php**
+**routes/web.php**:
 ```
 use App\Http\Controllers\BookController;
 Route::post('/book', 'App\Http\Controllers\apipostBook@postBook');
 ```
 
+**App/Http/Controllers/NameResourceController.php**
+```
+public function bookStore(Request $request)
+    {
+        
+        $book = Book::all();
+        $data = json_decode($book, true);
+        return response()->json($data);
+    }
+```
 
+<img width="1747" height="615" alt="1" src="https://github.com/user-attachments/assets/f1fe44f1-575b-485e-a996-f938fd9c34df" />
+
+**Sử dụng Postman**:
 
 # RESTful API Request POST
