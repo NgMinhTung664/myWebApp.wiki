@@ -11,6 +11,16 @@
 
 ## Code
 
+**Setup**
+```
+php artisan make:controller NameResourceController --api
+```
+
+**routes/web.php**
+```
+use App\Http\Controllers\BookController;
+Route::post('/book', 'App\Http\Controllers\apipostBook@postBook');
+```
 
 
 
