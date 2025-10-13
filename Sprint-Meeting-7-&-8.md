@@ -45,3 +45,6 @@ public function bookStore(Request $request)
 
 
 # RESTful API Request POST
+- Mục đích: Gửi dữ liệu mới lên server để tạo mới bản ghi
+- URL ví dụ: /api/products
+- Body (payload): Dữ liệu JSON hoặc form data (ví dụ: tên sản phẩm, giá, ảnh, ...)
