@@ -36,5 +36,12 @@ public function bookStore(Request $request)
 <img width="1747" height="615" alt="1" src="https://github.com/user-attachments/assets/f1fe44f1-575b-485e-a996-f938fd9c34df" />
 
 **Sử dụng Postman**:
+<img width="1891" height="888" alt="2" src="https://github.com/user-attachments/assets/0bad9527-20a3-40a1-8395-c48434e48bd1" />
+
+**Demo**:
+<img width="1812" height="400" alt="3" src="https://github.com/user-attachments/assets/27fc2963-f2d8-4126-bc6e-6cb4e4eb4656" />
+
+
+
 
 # RESTful API Request POST
